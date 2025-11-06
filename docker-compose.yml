@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # This defines our PostgreSQL database service
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: gochef_postgres
+    environment:
+      POSTGRES_USER: "user"
+      POSTGRES_PASSWORD: "superops"
+      POSTGRES_DB: "gochef_db"
+    ports:
+      - "5432:5432" # Connects your computer's port 5432 to the container's
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  # This makes sure your data is saved even if you restart the container
+  postgres_data:
